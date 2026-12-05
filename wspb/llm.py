@@ -136,6 +136,10 @@ def forward(p: dict[str, np.ndarray], ids: np.ndarray, *, pos: np.ndarray | None
         s = np.where(mask, s, np.float32(-np.inf))
         s = np.exp(s - s.max(-1, keepdims=True))
         s /= s.sum(-1, keepdims=True)
+        if taps is not None:
+            taps[f"attn_entropy.{i}"] = np.float32(
+                (-s * np.log(np.maximum(s, np.float32(1e-12)))).sum(-1).mean()
+            )
         a = (s @ v).reshape(B, H, T, hd).transpose(0, 2, 1, 3).reshape(B, T, H * hd)
         a = a @ p[L + "self_attn.o_proj.weight"].T
         x = x + a

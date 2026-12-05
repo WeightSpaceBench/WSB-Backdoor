@@ -1,6 +1,6 @@
 [project]
 name = "weightspacebench"
-version = "0.1.0"
+version = "1.0.0"
 description = "A benchmark and RL environment for weight-space programming: reading, writing, repairing and editing neural network weights directly."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
